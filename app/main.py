@@ -8,4 +8,4 @@ app = FastAPI(title="Bill Splitting API")
                                               # whenever a GET request is sent to /health
                                               # the function below is ran
 def health(): 
-    return {"status" : "lol"}
+    return {"status" : "ok"}
