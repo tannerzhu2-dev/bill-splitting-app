@@ -1,0 +1,35 @@
+# When code is pushed, GitHub looks in exactly one place
+# at top of the repo (.github/workflows/)
+# has to put yml here else GitHub never sees it
+
+name: CI
+
+# yml file trigger on every push to main or pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+    test:
+        # ubuntu-latest: fresh, empty Linux machine for each run
+        # Note: Each job get their own machine
+        runs-on: ubuntu-latest
+        steps:
+            - name: Check out the code
+              uses: actions/checkout@v4
+
+            - name: Set up Python
+              uses: actions/setup-python@v5
+              with:
+                python-version: "3.12"
+                cache: pip
+
+            - name: Install dependencies
+              run: pip install -r requirements.txt
+
+            - name: Lint with ruff
+              run: ruff check . 
+
+            - name: Run tests
+              run: python3 -m pytest
