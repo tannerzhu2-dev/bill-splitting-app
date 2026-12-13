@@ -1,0 +1,31 @@
+FastAPI: high perforance web framework to create API
+        
+                \Use of FASTAPI
+                - Backend servers
+                - REST APIs
+                - Handle Request
+                - Connect databases
+                - Serve data to apps or websites
+
+    # set up
+    pip install fastapi uvicorn                       ~ uvicorn: Web servers that run API
+
+
+        Simple Example 
+        from fastapi import FASTAPI
+
+        app = FastAPI()
+                                                      ~ represent the homepage
+                                                      ~ FastAPI will run the function below it 
+                                                      ~ and send back the response
+
+        def home():
+            return {"message" : "Hello, World"}
+
+
+
+    # Call it in CLI
+    python -m uvicorn main:app --reload               ~ reload: server reload each time we save changes 
+
+
+
