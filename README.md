@@ -50,6 +50,12 @@ python -m pytest
 ruff check .
 ```
 
+## Run locally
+
+    docker compose up --build
+
+Then open http://127.0.0.1:8000/docs
+
 Both run automatically on every pull request through GitHub Actions.
 
 ## Project structure

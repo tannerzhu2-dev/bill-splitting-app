@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16
+    
+
+    # On first start, create empty storage, login, and database (named billsplit)
+    # Postgres setting
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: bill_database
+    ports:
+      # [my computer side : container side]
+      # 5432 is Postgres' default port (listen to commands)
+      # computer side can be whatever 
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+    # Every 5s, Dockers check if Postgres is running (pg_isready)
+    # after 5 tries, it deemed unhealthy
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d bill_database"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    # to build the API, use. the Dockerfile in this folder
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Telling my API where my database exist 
+      # format for database: postgresql://  [USER]  :  [PASSWORD]  @  [HOST]  :  [PORT]  /  [DBNAME]
+      DATABASE_URL: postgresql://user:password@db:5432/bill_database
+    # useally both start at the same time, but depends_on make the api's container wait
+    depends_on:
+      db:
+        # don't start the API until the database's healthcheck passes
+        condition: service_healthy
+
+# store database files in Docker-managed volume
+# data surives even if container is stopped
+volumes:
+  pgdata:
