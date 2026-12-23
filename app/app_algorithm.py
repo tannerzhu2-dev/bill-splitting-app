@@ -1,8 +1,10 @@
 from dataclasses import dataclass
-# abc forces child class to implement specific methods
 from abc import ABC, abstractmethod
 from fractions import Fraction
 from math import floor
+
+# abc forces child class to implement specific methods
+
 
 """
 Mental Note:
@@ -82,7 +84,7 @@ class Bill(ABC):
     # used when: once subtotal has been finalized
     # return: in cents
     def calculate_tax(self) -> int:
-        return self.round_cents((self.subtotal * self.tax_rate))
+        return self.round_cents(self.subtotal * self.tax_rate)
 
 
     # formula: subtotal + tax on the bill = bill before tip
@@ -128,7 +130,7 @@ class Bill(ABC):
     # return: in cents
     @staticmethod
     def calculate_tip(amount_before_tip: int, tip_percentage: Fraction) -> int:
-        return Bill.round_cents((amount_before_tip * tip_percentage))
+        return Bill.round_cents(amount_before_tip * tip_percentage)
 
 
     # @staticmethod don't need data from self
