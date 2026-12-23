@@ -92,12 +92,6 @@ class Bill(ABC):
         return (self.subtotal + self.calculate_tax())
 
 
-    # formula: person's share * tip percentage
-    # used when: to add tip on top of the bill 
-    # return: in cents
-    @staticmethod
-    def calculate_tip(amount_before_tip: int, tip_percentage: Fraction) -> int:
-        return Bill.round_cents((amount_before_tip * tip_percentage))
 
 
     # we need abstract method since we have two modes
@@ -127,6 +121,14 @@ class Bill(ABC):
             tip = self.calculate_tip(amount, guest.tip_percentage)
             results.append(PersonResult(guest.person_id, amount, tip, amount + tip))
         return results
+
+
+    # formula: person's share * tip percentage
+    # used when: to add tip on top of the bill 
+    # return: in cents
+    @staticmethod
+    def calculate_tip(amount_before_tip: int, tip_percentage: Fraction) -> int:
+        return Bill.round_cents((amount_before_tip * tip_percentage))
 
 
     # @staticmethod don't need data from self
