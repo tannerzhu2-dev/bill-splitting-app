@@ -41,4 +41,4 @@ jobs:
         - name: Validate compose file
           run: docker compose config
         - name: Build API image
-          run: docker compose build api 
+          run: docker compose build api
