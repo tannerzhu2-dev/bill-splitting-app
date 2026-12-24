@@ -94,8 +94,6 @@ class Bill(ABC):
         return (self.subtotal + self.calculate_tax())
 
 
-
-
     # we need abstract method since we have two modes
     # split evenly OR itemized bill
     @abstractmethod
