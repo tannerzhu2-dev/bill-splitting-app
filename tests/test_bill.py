@@ -73,17 +73,17 @@ def test_init_bad(tax_rate, guests):
 # since bill_with_tax is closely related to calculate_tax
 # we will create test to cover both 
 def test_tax_good():
-    Bill = FakeBill(Tax_rate, [Anna, Benjamin], 1000)
-    subtotal = Bill.bill_with_tax()
-    tax = Bill.calculate_tax()
+    bill = FakeBill(Tax_rate, [Anna, Benjamin], 1000)
+    subtotal = bill.bill_with_tax()
+    tax = bill.calculate_tax()
     assert subtotal == 1100
     assert tax == 100
 
 
 def test_tax_edge():
-    Bill = FakeBill(Tax_rate, [Anna, Benjamin], 1005)
-    subtotal = Bill.bill_with_tax()
-    tax = Bill.calculate_tax()
+    bill = FakeBill(Tax_rate, [Anna, Benjamin], 1005)
+    subtotal = bill.bill_with_tax()
+    tax = bill.calculate_tax()
     assert subtotal == 1106
     assert tax == 101
 
