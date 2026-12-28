@@ -36,7 +36,7 @@ class Split_Check_Evenly_Input(BaseModel):
 def split_check_evenly(data: Split_Check_Evenly_Input):
     guests: list[Person] = []
     for g in data.guest_list:
-        guests.append(Person(g.person_id, Fraction(g.tip_percentage / 100)))
+        guests.append(Person(g.person_id, Fraction(g.tip_percentage) / 100))
     try:
         bill = Split_Check(Fraction(data.tax_rate) / 100, guests, data.subtotal, data.host_id)
         return bill.calculate()
